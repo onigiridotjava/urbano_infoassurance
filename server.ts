@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
+import { MongoClient, Db } from 'mongodb';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -20,6 +21,30 @@ const PORT = process.env.NODE_ENV === 'production' ? Number(process.env.PORT) ||
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
+const MONGO_DB_NAME = 'urbano_infoassurance';
+let mongoDb: Db | null = null;
+
+async function connectMongoAndSync() {
+  try {
+    const client = new MongoClient(MONGO_URI);
+    await client.connect();
+    mongoDb = client.db(MONGO_DB_NAME);
+    console.log(`Connected to local MongoDB: ${MONGO_URI}/${MONGO_DB_NAME}`);
+
+    if ((await mongoDb.collection('users').countDocuments()) === 0 && db.users.length > 0) {
+      await mongoDb.collection('users').insertMany(db.users);
+    }
+    if ((await mongoDb.collection('reports').countDocuments()) === 0 && db.reports.length > 0) {
+      await mongoDb.collection('reports').insertMany(db.reports);
+    }
+    if ((await mongoDb.collection('announcements').countDocuments()) === 0 && db.announcements.length > 0) {
+      await mongoDb.collection('announcements').insertMany(db.announcements);
+    }
+  } catch (err) {
+    console.error('MongoDB connection failed, falling back to db.json:', err);
+  }
+}
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -420,6 +445,20 @@ function saveDb() {
   const tmpPath = `${DB_FILE}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), 'utf-8');
   fs.renameSync(tmpPath, DB_FILE);
+
+  if (mongoDb) {
+    Promise.all([
+      mongoDb.collection('users').deleteMany({}).then(() =>
+        db.users.length ? mongoDb!.collection('users').insertMany(db.users) : null
+      ),
+      mongoDb.collection('reports').deleteMany({}).then(() =>
+        db.reports.length ? mongoDb!.collection('reports').insertMany(db.reports) : null
+      ),
+      mongoDb.collection('announcements').deleteMany({}).then(() =>
+        db.announcements.length ? mongoDb!.collection('announcements').insertMany(db.announcements) : null
+      ),
+    ]).catch((err) => console.error('MongoDB sync error:', err));
+  }
 }
 
 const sseClients = new Set<Response>();
@@ -742,6 +781,7 @@ function saveMediaFile(
 }
 
 async function startServer() {
+  await connectMongoAndSync();
   const app = express();
   app.use(express.json({ limit: '18mb' }));
   app.use('/uploads', express.static(UPLOADS_DIR));
@@ -817,7 +857,59 @@ async function startServer() {
   app.get('/api/auth/me', requireAuth, (req: AuthedRequest, res) => {
     res.json({ user: sanitizeUser(req.user!) });
   });
+  // UPDATE ACCOUNT (Name, Barangay, Password)
+  app.patch('/api/auth/profile', requireAuth, (req: AuthedRequest, res) => {
+    const { name, barangay, currentPassword, newPassword } = req.body as {
+      name?: string;
+      barangay?: string;
+      currentPassword?: string;
+      newPassword?: string;
+    };
 
+    const userIndex = db.users.findIndex((u) => u.id === req.user!.id);
+    if (userIndex === -1) {
+      return res.status(404).json({ error: 'User account not found.' });
+    }
+
+    const targetUser = db.users[userIndex];
+
+    if (name && name.trim()) {
+      targetUser.name = name.trim();
+    }
+    if (barangay && barangay.trim()) {
+      targetUser.barangay = barangay.trim();
+    }
+
+    // password change
+    if (newPassword) {
+      if (newPassword.length < 6) {
+        return res.status(400).json({ error: 'New password must be at least 6 characters.' });
+      }
+      if (!currentPassword || !verifyPassword(currentPassword, targetUser.passwordHash)) {
+        return res.status(401).json({ error: 'Current password is incorrect.' });
+      }
+      targetUser.passwordHash = hashPassword(newPassword);
+    }
+
+    db.users[userIndex] = targetUser;
+    saveDb(); 
+
+    const token = signToken(targetUser);
+    res.json({ user: sanitizeUser(targetUser), token });
+  });
+
+  // DELETE ACCOUNT
+  app.delete('/api/auth/profile', requireAuth, (req: AuthedRequest, res) => {
+    const userIndex = db.users.findIndex((u) => u.id === req.user!.id);
+    if (userIndex === -1) {
+      return res.status(404).json({ error: 'User account not found.' });
+    }
+
+    db.users.splice(userIndex, 1);
+    saveDb(); 
+
+    res.json({ ok: true, message: 'Account permanently deleted.' });
+  });
   app.get('/api/geocode/reverse', async (req, res) => {
     const lat = Number(req.query.lat);
     const lng = Number(req.query.lng);

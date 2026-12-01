@@ -5,6 +5,7 @@ import { StatusDashboard } from './components/StatusDashboard';
 import { MapExplorerView } from './components/MapExplorerView';
 import { HotlinesAndNotices } from './components/HotlinesAndNotices';
 import { SupportChatDrawer } from './components/SupportChatDrawer';
+import { AccountSettingsModal } from './components/AccountSettingsModal';
 import { TRANSLATIONS, type LanguageCode } from './i18n';
 import type { CityAnnouncement, IncidentReport, User } from './types/report';
 import {
@@ -19,6 +20,7 @@ import {
   MapPin,
   Monitor,
   PhoneCall,
+  Settings,
   Smartphone,
   User as UserIcon,
 } from 'lucide-react';
@@ -104,6 +106,7 @@ export default function App() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [globeOpen, setGlobeOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [forceGuidedMode, setForceGuidedMode] = useState(false);
 
   const headerRightRef = useRef<HTMLDivElement | null>(null);
@@ -592,9 +595,10 @@ export default function App() {
                 </div>
               )}
 
-              {/* Sign In / Account Pill */}
+             {/* Sign In / Account Pill */}
               {user ? (
                 <div className="flex items-center gap-1.5 ml-0.5">
+                  {/* Original Profile Button -> Pupunta sa Report History (Status) */}
                   {!isMobileLayout && (
                     <button
                       type="button"
@@ -605,6 +609,18 @@ export default function App() {
                       <span className="truncate">{user.name}</span>
                     </button>
                   )}
+
+                  {/* Idinagdag na Feature -> Account Settings Modal (Edit / Delete) */}
+                  <button
+                    type="button"
+                    onClick={() => setAccountModalOpen(true)}
+                    title="Account Settings"
+                    aria-label="Account Settings"
+                    className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 text-white hover:text-[#FBE95C] transition-colors shrink-0"
+                  >
+                    <Settings className="w-4 h-4" />
+                  </button>
+
                   <button
                     type="button"
                     onClick={handleSignOut}
@@ -872,7 +888,6 @@ export default function App() {
             </button>
           </nav>
         )}
-
         <SupportChatDrawer
           isOpen={supportOpen}
           onClose={() => setSupportOpen(false)}
@@ -883,6 +898,25 @@ export default function App() {
             setForceGuidedMode(true);
           }}
         />
+
+        {accountModalOpen && user && token && (
+          <AccountSettingsModal
+            user={user}
+            token={token}
+            onClose={() => setAccountModalOpen(false)}
+            onUserUpdated={(updatedUser, newToken) => {
+              localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
+              setToken(newToken);
+              setUser(updatedUser);
+              showToast('Account updated in MongoDB!');
+            }}
+            onAccountDeleted={() => {
+              setAccountModalOpen(false);
+              handleSignOut();
+              showToast('Account deleted from MongoDB.');
+            }}
+          />
+        )}
       </div>
     </div>
   );

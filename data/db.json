@@ -3,11 +3,11 @@
   "users": [
     {
       "id": "usr_citizen_1",
-      "name": "Katelyn Urbano",
+      "name": "Laurin Urbano",
       "email": "katelyn.urbano@gmail.com",
       "role": "citizen",
-      "barangay": "Guitnang Bayan I",
-      "passwordHash": "acc60fc0958c89758d722b510c9faadb:cc7277d12f66da47d9ccbfede12c9d0bd38925806817830ae4c4bdbe5fbc9002982e47b3b10c0fcd31762214c5d06232bac5230a5b424b3a6629cd2d80f2a0f3"
+      "barangay": "Ampid I",
+      "passwordHash": "a4723d24cac08c75611ebd3b8b11eed1:a3cf96b24dc7e875061a60f9fdf96d44fc67883835f0c431c16337b68957fb5466b5816a30725ee830fb0eabceb8334923c96ce38169a9abb631736b0b28640b"
     },
     {
       "id": "usr_citizen_2",
@@ -25,6 +25,14 @@
       "barangay": "Guitnang Bayan I",
       "department": "Municipal Engineering Office",
       "passwordHash": "f5f2ebde19a8d9a89e726ff09fa21bd5:6ccd67cbba094ef3b201ba79582ceb153293ba6b785feee0adb95804c8f26c9d9eb029f8500642bee1e768547ff3e018af3a5d8fccb40922810f1357962b8a19"
+    },
+    {
+      "id": "usr_82c75264a1",
+      "name": "Tmo",
+      "email": "jerome.tugadi@gmail.com",
+      "role": "citizen",
+      "barangay": "Guitnang Bayan I",
+      "passwordHash": "e28bd9db99aac30ccc748299aa1db4d6:a3276105596f53c83f1a21542fe5463b466554c38852a1caceec4403d5a86d81cff1221a5b3ac35d73ac7bb83774d91abfe51a51c11240cadd6c36f9709cf8cc"
     }
   ],
   "reports": [
