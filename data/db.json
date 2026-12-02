@@ -7,15 +7,17 @@
       "email": "katelyn.urbano@gmail.com",
       "role": "citizen",
       "barangay": "Ampid I",
-      "passwordHash": "a4723d24cac08c75611ebd3b8b11eed1:a3cf96b24dc7e875061a60f9fdf96d44fc67883835f0c431c16337b68957fb5466b5816a30725ee830fb0eabceb8334923c96ce38169a9abb631736b0b28640b"
+      "passwordHash": "a4723d24cac08c75611ebd3b8b11eed1:a3cf96b24dc7e875061a60f9fdf96d44fc67883835f0c431c16337b68957fb5466b5816a30725ee830fb0eabceb8334923c96ce38169a9abb631736b0b28640b",
+      "_id": "6b0fe1fd2f2e2b8be9304d7b"
     },
     {
       "id": "usr_citizen_2",
-      "name": "John Carlo Cabral",
+      "name": "JC Cabral",
       "email": "jc.cabral@gmail.com",
       "role": "citizen",
-      "barangay": "Ampid I",
-      "passwordHash": "62ea9ba2d3b52304e63252087bd202a7:059d1b1110cb2d5ec027081865ffb4423abe719dcbdd84962808be8b1ae79a71de582e1d2db5ddd16efa9deeb5de20759aaf90ac9c9adc7553aa0cb8d4ef3ffc"
+      "barangay": "Banaba",
+      "passwordHash": "9c54ba52368c4eb07012cd48ced51bc4:52b5895c72bb6272f1a359c4125aedcb2c6eb098cb65d457f03e68bc900de3bbd23ec1cb02b30b9bcceb2f740e17fa46362ec904b4df94f01526ed642cf7fd16",
+      "_id": "6b0fe1fd2f2e2b8be9304d7c"
     },
     {
       "id": "usr_lgu_1",
@@ -24,7 +26,8 @@
       "role": "lgu_officer",
       "barangay": "Guitnang Bayan I",
       "department": "Municipal Engineering Office",
-      "passwordHash": "f5f2ebde19a8d9a89e726ff09fa21bd5:6ccd67cbba094ef3b201ba79582ceb153293ba6b785feee0adb95804c8f26c9d9eb029f8500642bee1e768547ff3e018af3a5d8fccb40922810f1357962b8a19"
+      "passwordHash": "f5f2ebde19a8d9a89e726ff09fa21bd5:6ccd67cbba094ef3b201ba79582ceb153293ba6b785feee0adb95804c8f26c9d9eb029f8500642bee1e768547ff3e018af3a5d8fccb40922810f1357962b8a19",
+      "_id": "6b0fe1fd2f2e2b8be9304d7d"
     },
     {
       "id": "usr_82c75264a1",
@@ -32,10 +35,105 @@
       "email": "jerome.tugadi@gmail.com",
       "role": "citizen",
       "barangay": "Guitnang Bayan I",
-      "passwordHash": "e28bd9db99aac30ccc748299aa1db4d6:a3276105596f53c83f1a21542fe5463b466554c38852a1caceec4403d5a86d81cff1221a5b3ac35d73ac7bb83774d91abfe51a51c11240cadd6c36f9709cf8cc"
+      "passwordHash": "e28bd9db99aac30ccc748299aa1db4d6:a3276105596f53c83f1a21542fe5463b466554c38852a1caceec4403d5a86d81cff1221a5b3ac35d73ac7bb83774d91abfe51a51c11240cadd6c36f9709cf8cc",
+      "_id": "6b0fe1fd2f2e2b8be9304d7e"
     }
   ],
   "reports": [
+    {
+      "id": "ESM-SM-0107",
+      "reporterId": "usr_citizen_1",
+      "reporterName": "Laurin Urbano",
+      "reporterEmail": "katelyn.urbano@gmail.com",
+      "reportClass": "non_hazard",
+      "category": "Animal Welfare",
+      "title": "Animal Welfare at Guitnang Bayan I, San Mateo",
+      "description": "Animal Welfare reported near Gen. Luna Ave., Guitnang Bayan I, San Mateo, Rizal (Guitnang Bayan I).",
+      "mediaUrl": "/uploads/1796203740721_dc498790_owl_jpg.jpeg",
+      "mediaType": "image",
+      "mediaName": "owl.jpg",
+      "lat": 14.6967,
+      "lng": 121.1219,
+      "addressLabel": "Gen. Luna Ave., Guitnang Bayan I, San Mateo, Rizal",
+      "barangay": "Guitnang Bayan I",
+      "status": "triaged",
+      "assignedDepartment": "Veterinary & Animal Welfare",
+      "aiAnalysis": {
+        "suggestedClass": "non_hazard",
+        "suggestedCategory": "Animal Welfare",
+        "suggestedDepartment": "Veterinary & Animal Welfare",
+        "severity": "Moderate",
+        "confidence": 0.89,
+        "summary": "Animal Welfare routed to Veterinary & Animal Welfare.",
+        "duplicateOfId": "ESM-SM-0106",
+        "duplicateReason": "Matches open Animal Welfare report ESM-SM-0106 roughly 0m away.",
+        "source": "heuristic"
+      },
+      "timeline": [
+        {
+          "status": "submitted",
+          "timestamp": "2026-12-02T09:29:00.733Z",
+          "actor": "Laurin Urbano",
+          "note": "Submitted image evidence with GPS pin."
+        },
+        {
+          "status": "triaged",
+          "timestamp": "2026-12-02T09:29:00.733Z",
+          "actor": "AI Intake Triage",
+          "note": "Acknowledged (Animal Welfare) · Possible duplicate of ESM-SM-0106."
+        }
+      ],
+      "createdAt": "2026-12-02T09:29:00.733Z",
+      "updatedAt": "2026-12-02T09:29:00.733Z",
+      "_id": "6b0fe4dc2f2e2b8be9304d87"
+    },
+    {
+      "id": "ESM-SM-0106",
+      "reporterId": "usr_citizen_1",
+      "reporterName": "Laurin Urbano",
+      "reporterEmail": "katelyn.urbano@gmail.com",
+      "reportClass": "non_hazard",
+      "category": "Animal Welfare",
+      "title": "they are posting butch",
+      "description": "they are posting butch",
+      "mediaUrl": "/uploads/1796203005469_13e28188_my_pfp_png.png",
+      "mediaType": "image",
+      "mediaName": "my_pfp.png",
+      "lat": 14.6967,
+      "lng": 121.1219,
+      "addressLabel": "Gen. Luna Ave., Guitnang Bayan I, San Mateo, Rizal",
+      "barangay": "Maly",
+      "status": "triaged",
+      "assignedDepartment": "Veterinary & Animal Welfare",
+      "aiAnalysis": {
+        "suggestedClass": "non_hazard",
+        "suggestedCategory": "Trash & Collection",
+        "suggestedDepartment": "San Mateo Solid Waste & Sanitation",
+        "severity": "Low",
+        "confidence": 0.89,
+        "summary": "Trash & Collection routed to San Mateo Solid Waste & Sanitation.",
+        "duplicateOfId": "ESM-SM-0106",
+        "duplicateReason": "Matches open Trash & Collection report ESM-SM-0106 roughly 102m away.",
+        "source": "heuristic"
+      },
+      "timeline": [
+        {
+          "status": "submitted",
+          "timestamp": "2026-12-02T09:16:45.471Z",
+          "actor": "Laurin Urbano",
+          "note": "Submitted image evidence with GPS pin."
+        },
+        {
+          "status": "triaged",
+          "timestamp": "2026-12-02T09:16:45.471Z",
+          "actor": "AI Intake Triage",
+          "note": "Acknowledged (Animal Welfare) · Possible duplicate of ESM-SM-0106."
+        }
+      ],
+      "createdAt": "2026-12-02T09:16:45.471Z",
+      "updatedAt": "2026-12-02T09:16:45.471Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d7f"
+    },
     {
       "id": "ESM-SM-0106",
       "reporterId": "usr_citizen_1",
@@ -92,7 +190,8 @@
         }
       ],
       "createdAt": "2026-11-23T12:17:27.657Z",
-      "updatedAt": "2026-11-23T14:15:27.657Z"
+      "updatedAt": "2026-11-23T14:15:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d80"
     },
     {
       "id": "ESM-SM-0105",
@@ -144,7 +243,8 @@
         }
       ],
       "createdAt": "2026-11-23T11:17:27.657Z",
-      "updatedAt": "2026-11-23T13:32:27.657Z"
+      "updatedAt": "2026-11-23T13:32:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d81"
     },
     {
       "id": "ESM-SM-0104",
@@ -190,7 +290,8 @@
         }
       ],
       "createdAt": "2026-11-23T13:49:27.657Z",
-      "updatedAt": "2026-11-23T13:50:27.657Z"
+      "updatedAt": "2026-11-23T13:50:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d82"
     },
     {
       "id": "ESM-SM-0103",
@@ -254,7 +355,8 @@
         "submittedAt": "2026-11-23T10:37:27.657Z"
       },
       "createdAt": "2026-11-22T14:37:27.657Z",
-      "updatedAt": "2026-11-23T10:37:27.657Z"
+      "updatedAt": "2026-11-23T10:37:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d83"
     },
     {
       "id": "ESM-SM-0102",
@@ -306,7 +408,8 @@
         }
       ],
       "createdAt": "2026-11-23T09:27:27.657Z",
-      "updatedAt": "2026-11-23T11:57:27.657Z"
+      "updatedAt": "2026-11-23T11:57:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d84"
     }
   ],
   "announcements": [
@@ -317,7 +420,8 @@
       "barangayScope": "Guitnang Bayan I & II",
       "message": "Outer lane clearing runs Saturday 6:00 AM – 1:00 PM near Municipal Hall. Follow traffic enforcer detours.",
       "authorName": "Municipal Engineering Office",
-      "createdAt": "2026-11-23T09:57:27.657Z"
+      "createdAt": "2026-11-23T09:57:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d85"
     },
     {
       "id": "ANN-SM-01",
@@ -326,7 +430,8 @@
       "barangayScope": "Sta. Ana & Ampid I",
       "message": "Free anti-rabies vaccination and barangay consultation at Town Plaza from 7:00 AM to 3:00 PM.",
       "authorName": "San Mateo LGU Public Desk",
-      "createdAt": "2026-11-22T11:57:27.657Z"
+      "createdAt": "2026-11-22T11:57:27.657Z",
+      "_id": "6b0fe1fd2f2e2b8be9304d86"
     }
   ],
   "sessionSecret": "0cad784a194801b8b8154cd774e29563ab1efa752b1e0c5fbad82a431b96d5f2"
