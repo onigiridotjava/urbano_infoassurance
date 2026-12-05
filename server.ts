@@ -1354,6 +1354,29 @@ Reply concisely in 1-2 short sentences.`,
     broadcastEvent('report_updated', report);
     res.json({ report });
   });
+  // DELETE REPORT 
+      app.delete('/api/reports/:id', requireAuth, (req: AuthedRequest, res) => {
+        const reportIndex = db.reports.findIndex((r) => r.id === req.params.id);
+        if (reportIndex === -1) {
+          return res.status(404).json({ error: 'Report not found.' });
+        }
+
+        const report = db.reports[reportIndex];
+        const isAdmin = req.user!.role === 'lgu_officer';
+        const isOwner = report.reporterId === req.user!.id;
+
+        if (!isAdmin && !isOwner) {
+          return res
+            .status(403)
+            .json({ error: 'You are not authorized to delete this report.' });
+        }
+
+        const [deleted] = db.reports.splice(reportIndex, 1);
+        saveDb(); // Awtomatikong mabubura sa MongoDB Compass!
+        broadcastEvent('report_deleted', { id: deleted.id });
+
+        res.json({ ok: true, id: deleted.id });
+      });
 
   app.get('/api/announcements', (_req, res) => {
     const sorted = [...db.announcements].sort(

@@ -12,6 +12,7 @@ import {
   Search,
   Send,
   Star,
+  Trash2,
   Wrench,
 } from 'lucide-react';
 import { IncidentMap } from './IncidentMap';
@@ -94,6 +95,36 @@ export const StatusDashboard: React.FC<StatusDashboardProps> = ({
   const [rating, setRating] = useState(5);
   const [feedbackComment, setFeedbackComment] = useState('');
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
+
+  const [deletingReportId, setDeletingReportId] = useState<string | null>(null);
+
+  const canDeleteReport = (rep: IncidentReport) =>
+    Boolean(user && (user.role === 'lgu_officer' || rep.reporterId === user.id));
+
+  const handleDeleteReport = async (rep: IncidentReport) => {
+    if (!token || !canDeleteReport(rep)) return;
+    if (!window.confirm(`Delete report ${rep.id} (${rep.title}) permanently?`)) return;
+
+    setDeletingReportId(rep.id);
+    setActionMessage(null);
+    try {
+      const res = await fetch(`/api/reports/${rep.id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not delete report.');
+      }
+      setActionMessage(`Report ${rep.id} deleted from database.`);
+    } catch (err) {
+      setActionMessage(err instanceof Error ? err.message : 'Delete failed.');
+    } finally {
+      setDeletingReportId(null);
+    }
+  };
 
   const uniqueCategories = useMemo(
     () => Array.from(new Set(reports.map((r) => r.category))),
@@ -747,6 +778,27 @@ export const StatusDashboard: React.FC<StatusDashboardProps> = ({
                         View on Map
                       </button>
                     </div>
+                    <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onViewOnMap(activeReport.id)}
+                          className="px-3.5 py-2 rounded-xl bg-[#1177F0] hover:bg-[#145EC1] text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                        >
+                          <MapPin className="w-3.5 h-3.5" />
+                          View on Map
+                        </button>
+                        {canDeleteReport(activeReport) && (
+                          <button
+                            type="button"
+                            disabled={deletingReportId === activeReport.id}
+                            onClick={() => void handleDeleteReport(activeReport)}
+                            className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            {deletingReportId === activeReport.id ? 'Deleting...' : 'Delete'}
+                          </button>
+                        )}
+                      </div>
 
                     {/* Evidence Photo + Structured Metadata Rows */}
                     <div

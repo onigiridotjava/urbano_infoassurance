@@ -226,6 +226,11 @@ export default function App() {
       ]);
       showToast(`Live update on ${updated.id}`);
     });
+    es.addEventListener('report_deleted', (event) => {
+      const { id } = JSON.parse((event as MessageEvent).data) as { id: string };
+      setReports((prev) => prev.filter((r) => r.id !== id));
+      showToast(`Deleted report ${id}`);
+    });
 
     es.addEventListener('announcement_created', (event) => {
       const ann = JSON.parse((event as MessageEvent).data) as CityAnnouncement;
